@@ -1,0 +1,66 @@
+/* Reset básico */
+body, h1, h2, h3, p, div, span {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo y fuente */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+/* Título */
+h1 {
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* Contenedor de opciones */
+#opciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Botones de opciones */
+.opcion {
+    padding: 15px 25px;
+    border: 2px solid #444;
+    border-radius: 8px;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.opcion:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Colores de feedback */
+.verde { background-color: #4CAF50; color: white; border-color: #4CAF50; }
+.naranja { background-color: #FF9800; color: white; border-color: #FF9800; }
+.azul { background-color: #2196F3; color: white; border-color: #2196F3; }
+
+/* Mensaje de resultado */
+#resultado {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Puntos y racha */
+#puntos, #racha {
+    font-weight: bold;
+    color: #222;
+}

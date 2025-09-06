@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    {% comment %} <link rel="stylesheet" href="{% static 'css/juego.css' %}"> {% endcomment %}
+    <title>Juego de Versículos</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+        .opcion { padding: 10px 20px; margin: 10px; border: 2px solid #333; border-radius: 5px; cursor: pointer; display: inline-block; }
+        .verde { background-color: #4CAF50; color: white; }
+        .naranja { background-color: #FF9800; color: white; }
+        .azul { background-color: #2196F3; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Selecciona el versículo correcto</h1>
+
+    <p><strong>Pista:</strong> {{ pregunta.texto|truncatechars:50 }}</p>
+
+    <div id="opciones">
+        {% for opcion in opciones %}
+            <div class="opcion" data-id="{{ opcion.id }}">{{ opcion.libro }} {{ opcion.capitulo }}:{{ opcion.versiculo }}</div>
+        {% endfor %}
+    </div>
+
+    <p id="resultado"></p>
+    <p>Puntos: <span id="puntos">0</span> | Racha: <span id="racha">0</span></p>
+
+    <script>
+        let puntos = 0;
+        let racha = 0;
+        const correctaId = {{ pregunta.id }};
+
+        document.querySelectorAll('.opcion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const seleccion = parseInt(this.dataset.id);
+                if (seleccion === correctaId) {
+                    racha++;
+                    puntos++;
+                    if (racha >= 3) {
+                        this.classList.add('azul');
+                    } else {
+                        this.classList.add('verde');
+                    }
+                    document.getElementById('resultado').innerText = "¡Correcto!";
+                } else {
+                    racha = 0;
+                    this.classList.add('naranja');
+                    document.getElementById('resultado').innerText = "Incorrecto.";
+                }
+                document.getElementById('puntos').innerText = puntos;
+                document.getElementById('racha').innerText = racha;
+
+                // Deshabilitar opciones después de seleccionar
+                document.querySelectorAll('.opcion').forEach(o => o.style.pointerEvents = 'none');
+            });
+        });
+    </script>
+</body>
+</html>

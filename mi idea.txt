@@ -1,0 +1,19 @@
+Esta app es para ayudarme a memorizar los versiculos de la escuela sábatica,
+ademas de luego implementar una enseñanza o lección de dichos versiculos
+espero que Dios me ayude y que sea para honrra y gloria de su Santo nombre, amén
+
+Fue desarrolado en Python , esta app te va a mostrar una parte del versiculo o el libro al
+que pertenece y cápitulo , tú  tendras etiquetas para que puedas seleccionar según tu criterio
+el versiculo que corresponde al libro y capito, el sistema validará si la opción es correcta o no
+si es correcta el sistema pintará la etiqueta del versiculo seleccionado de color verde, pero si
+el versiculo seleccionado no es correcto lo pintará de naranja, pero si llevas racha de tres
+versiculos correctos el siguiente versiculo correcto se pintará de azul pero si pierdes la racha
+pues el sistema pintará las etiquetas del color corresponde.
+Si el versiculo es correcto te sumará un punto, las rachas te van a ir dando puntos extras,
+ademas va a ver un login para guardar tu puntuación y tus estadisticas
+
+@autor
+Said Morales
+
+.\\env\\Scripts\\activate
+python.exe -m pip install --upgrade pip

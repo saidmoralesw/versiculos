@@ -1,0 +1,80 @@
+
+---
+
+# 📘 Documentación del Proyecto: Juego Bíblico de Versículos
+
+## 1. Introducción
+
+Este proyecto fue desarrollado en **Python** utilizando el framework **Django** para la parte del backend, con **HTML y CSS** en el frontend para la interfaz visual. El propósito principal es crear una aplicación web interactiva que permita a los usuarios **aprender y practicar versículos bíblicos** mediante dinámicas de juego, puntuaciones y rachas de aciertos.
+
+El sistema también incluye un **login de usuarios** para guardar puntuaciones y estadísticas, utilizando una **base de datos SQLite** como almacenamiento inicial.
+
+---
+
+## 2. Objetivos
+
+* Facilitar el aprendizaje y práctica de versículos bíblicos de una forma dinámica y atractiva.
+* Gamificar el proceso mediante colores, puntos, rachas y logros.
+* Permitir a los usuarios registrar sus avances y estadísticas personales.
+* Ofrecer una interfaz clara, visualmente atractiva y fácil de usar.
+
+---
+
+## 3. Descripción del Funcionamiento
+
+La aplicación mostrará al usuario una parte del versículo, el libro y el capítulo. El usuario deberá seleccionar entre varias opciones cuál es el versículo correcto.
+
+### Reglas del sistema de validación:
+
+* ✅ Si la respuesta es **correcta**, la etiqueta del versículo se pinta de **verde**.
+* ❌ Si la respuesta es **incorrecta**, la etiqueta se pinta de **naranja**.
+* 🔵 Si el usuario acumula una **racha de 3 aciertos seguidos**, el siguiente versículo correcto se pinta de **azul**. Si pierde la racha, los colores vuelven a la lógica inicial (verde/naranja).
+
+### Sistema de puntuación:
+
+* Cada acierto suma **1 punto**.
+* Las **rachas otorgan puntos extra**.
+* El progreso se guarda en el perfil del usuario.
+
+---
+
+## 4. Funcionalidades principales
+
+* **Registro y login de usuarios** (autenticación con Django Auth).
+* **Almacenamiento de estadísticas y puntuaciones** en SQLite.
+* **Colores dinámicos** para retroalimentación inmediata (verde, naranja, azul).
+* **Niveles de dificultad**:
+
+  * Fácil → muestra libro y capítulo.
+  * Medio → muestra solo el libro.
+  * Difícil → solo el versículo sin contexto.
+* **Sistema de logros**:
+
+  * 5 aciertos seguidos = logro especial.
+  * Completar un libro entero = logro de maestro.
+* **Estadísticas personales**: puntuación total, racha más larga, versículos más fallados.
+* **Modos de juego**:
+
+  * **Práctica** → sin límite de tiempo.
+  * **Juego** → con límite de tiempo y puntuación competitiva.
+
+---
+
+## 5. Tecnologías utilizadas
+
+* **Lenguaje principal:** Python.
+* **Framework backend:** Django.
+* **Frontend:** HTML + CSS (con posibilidad de usar Bootstrap o Tailwind para mejorar la UI).
+* **Base de datos:** SQLite (fácil, ligera y soportada por Django).
+
+---
+
+## 6. Futuras mejoras (opcional)
+
+* Ranking global entre usuarios.
+* Soporte para API REST y aplicación móvil.
+* Implementación como **PWA (Progressive Web App)** para funcionar offline.
+* Integración de notificaciones y logros visuales animados.
+
+---
+
